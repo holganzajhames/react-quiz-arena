@@ -15,7 +15,8 @@ P2: B, because the misspelled path either fails HTTP or returns HTML instead of 
 Actually: The error message appeared. The misspelled request did not provide the questions JSON.
 P3: C, because 'strat' does not match any case and the reducer throws.
 Actually: The screen became blank; the browser reported Unknown action: strat.
-P4:
+P4: A, because option 0 is incorrect (the answer is option 1), so the score stays zero, the selected option turns red, the correct one teal, and the rest fade.
+Actually: The score remained 0/120, selected option red, correct option teal/green, and other choices faded.
 P5:
 P6:
 P7:
