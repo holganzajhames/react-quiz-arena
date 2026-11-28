@@ -37,4 +37,4 @@ Bug 1: Saw a blank page and Too many re-renders error. onClick={giveBonus()} cal
 Bug 2: Saw the name input retain only 'A' when typing Ana. Defining NameField inside PlayerCard created a new component identity every render, remounting the input and losing focus. Moved NameField outside and passed name/setName as props. Verified typing Ana works.
 Bug 3: Saw the bonus button add only 1 XP. The five queued updates used the same xp snapshot. Used functional updater setXp(previous => previous + 1), which composes all five updates. Verified 5 XP then 10 XP after two clicks.
 Bug 4: Saw the badge fail to appear immediately, then appear after an XP update. push mutated the existing state array and setBadges received the identical reference. Used a functional setter returning a new array with spread syntax. Verified the badge appears on the first click.
-Bug 5:
+Bug 5: Saw a lone 0 below the buttons when badges was empty. JavaScript returned the number 0 from badges.length && JSX, and React renders numbers. Changed the condition to badges.length > 0, producing a boolean. Verified no stray 0 appears.
