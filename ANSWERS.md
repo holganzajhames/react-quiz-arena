@@ -1,6 +1,5 @@
 # React Quiz Arena: Answers
 
-> AI-assisted retrospective reference and test observations.
 
 Name: Jhames Emmanuel R. Holganza
 GitHub username: holganzajhames
