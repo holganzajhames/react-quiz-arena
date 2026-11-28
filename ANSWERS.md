@@ -25,7 +25,8 @@ P7: B, because StrictMode invokes setup twice in development, so without cleanup
 Actually: After roughly two seconds the timer displayed ⏱ 2:56; it dropped about four seconds, confirming two ticks per real second.
 P8: B, because each hook call has independent useState; writing localStorage does not dispatch a state update to the other hook.
 Actually: A temporary two-consumer test showed one: 1 and two: 0 after clicking the first consumer.
-P9:
+P9: C, because three separate input updates each render the leaderboard twice under development StrictMode.
+Actually: Typing Ana without saving logged sorting 6 times before useMemo.
 P10:
 
 ## Part C · Bug hunt
