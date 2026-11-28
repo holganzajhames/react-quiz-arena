@@ -2,8 +2,8 @@
 
 > AI-assisted retrospective reference and test observations.
 
-Name:
-GitHub username:
+Name: Jhames Emmanuel R. Holganza (please verify)
+GitHub username: holganzajhames
 
 ## Part B · Predict, then run
 Write each answer BEFORE you run the code. Do not change an answer after you run it:
