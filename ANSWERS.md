@@ -35,6 +35,6 @@ For each bug: what you saw, why it happened, and how you fixed it.
 
 Bug 1: Saw a blank page and Too many re-renders error. onClick={giveBonus()} called a state setter during render, creating a render loop. Changed it to onClick={giveBonus}, passing the function for React to call on click. Verified the page loads.
 Bug 2: Saw the name input retain only 'A' when typing Ana. Defining NameField inside PlayerCard created a new component identity every render, remounting the input and losing focus. Moved NameField outside and passed name/setName as props. Verified typing Ana works.
-Bug 3:
+Bug 3: Saw the bonus button add only 1 XP. The five queued updates used the same xp snapshot. Used functional updater setXp(previous => previous + 1), which composes all five updates. Verified 5 XP then 10 XP after two clicks.
 Bug 4:
 Bug 5:
