@@ -33,7 +33,7 @@ Actually: The browser displayed a blank app and reported a null context error fo
 ## Part C · Bug hunt
 For each bug: what you saw, why it happened, and how you fixed it.
 
-Bug 1:
+Bug 1: Saw a blank page and Too many re-renders error. onClick={giveBonus()} called a state setter during render, creating a render loop. Changed it to onClick={giveBonus}, passing the function for React to call on click. Verified the page loads.
 Bug 2:
 Bug 3:
 Bug 4:
