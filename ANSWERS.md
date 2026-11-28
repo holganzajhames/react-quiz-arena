@@ -13,7 +13,8 @@ P1: B, because the Vite starter mounts inside React StrictMode, which runs an ad
 Actually: 2 questions.json requests appeared; the page loaded 12 questions.
 P2: B, because the misspelled path either fails HTTP or returns HTML instead of JSON, which the catch handles.
 Actually: The error message appeared. The misspelled request did not provide the questions JSON.
-P3:
+P3: C, because 'strat' does not match any case and the reducer throws.
+Actually: The screen became blank; the browser reported Unknown action: strat.
 P4:
 P5:
 P6:
