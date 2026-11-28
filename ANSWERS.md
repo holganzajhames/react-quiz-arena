@@ -27,7 +27,8 @@ P8: B, because each hook call has independent useState; writing localStorage doe
 Actually: A temporary two-consumer test showed one: 1 and two: 0 after clicking the first consumer.
 P9: C, because three separate input updates each render the leaderboard twice under development StrictMode.
 Actually: Typing Ana without saving logged sorting 6 times before useMemo.
-P10:
+P10: B, because Header outside the provider receives the default null context and destructuring difficulty throws.
+Actually: The browser displayed a blank app and reported a null context error for difficulty.
 
 ## Part C · Bug hunt
 For each bug: what you saw, why it happened, and how you fixed it.
