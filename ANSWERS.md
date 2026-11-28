@@ -34,7 +34,7 @@ Actually: The browser displayed a blank app and reported a null context error fo
 For each bug: what you saw, why it happened, and how you fixed it.
 
 Bug 1: Saw a blank page and Too many re-renders error. onClick={giveBonus()} called a state setter during render, creating a render loop. Changed it to onClick={giveBonus}, passing the function for React to call on click. Verified the page loads.
-Bug 2:
+Bug 2: Saw the name input retain only 'A' when typing Ana. Defining NameField inside PlayerCard created a new component identity every render, remounting the input and losing focus. Moved NameField outside and passed name/setName as props. Verified typing Ana works.
 Bug 3:
 Bug 4:
 Bug 5:
