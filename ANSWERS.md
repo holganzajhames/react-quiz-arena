@@ -19,8 +19,10 @@ P4: A, because option 0 is incorrect (the answer is option 1), so the score stay
 Actually: The score remained 0/120, selected option red, correct option teal/green, and other choices faded.
 P5: B, because the dispatch queues a render and nextRef.current is still null when the handler attempts focus. The existing effect may subsequently focus Next.
 Actually: The console reported a null focus error. Next appeared, and the active element was 'Next' because the original effect remained in the shown code. B is the closest choice, but it omits the existing effect.
-P6:
-P7:
+P6: B, because the timer unmounts when the status becomes finished and the useEffect cleanup clears its interval.
+Actually: Finishing unmounted Timer; both Timer interval IDs were cleared by cleanup (the unrelated Vite heartbeat was separate).
+P7: B, because StrictMode invokes setup twice in development, so without cleanup both intervals run.
+Actually: After roughly two seconds the timer displayed ⏱ 2:56; it dropped about four seconds, confirming two ticks per real second.
 P8:
 P9:
 P10:
