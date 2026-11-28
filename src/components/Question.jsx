@@ -8,7 +8,7 @@ function optionClass(i, answer, correct) {
   return 'border-stone-200 opacity-50'
 }
 
-function Question({ question, answer, isLast, dispatch }) {
+function Question({ question, answer, isLast, lifelineUsed, hiddenOptions, dispatch }) {
   const nextRef = useRef(null)
 
   useEffect(() => {
@@ -19,13 +19,13 @@ function Question({ question, answer, isLast, dispatch }) {
     function handleKeyDown(event) {
       if (answer !== null || event.repeat || event.ctrlKey || event.altKey || event.metaKey) return
       if (['INPUT', 'TEXTAREA', 'SELECT'].includes(event.target?.tagName) || event.target?.isContentEditable) return
-      if (['1', '2', '3', '4'].includes(event.key)) {
+      if (['1', '2', '3', '4'].includes(event.key) && !hiddenOptions.includes(Number(event.key) - 1)) {
         dispatch({ type: 'answer', option: Number(event.key) - 1 })
       }
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [answer, dispatch])
+  }, [answer, dispatch, hiddenOptions])
 
   let nextLabel = 'Next'
   if (isLast) nextLabel = 'Finish'
@@ -37,7 +37,7 @@ function Question({ question, answer, isLast, dispatch }) {
       </p>
       <h2 className="mb-5 text-xl font-semibold">{question.question}</h2>
       <div className="flex flex-col gap-3">
-        {question.options.map((option, i) => (
+        {question.options.map((option, i) => hiddenOptions.includes(i) ? null : (
           <button
             key={option}
             type="button"
@@ -52,6 +52,15 @@ function Question({ question, answer, isLast, dispatch }) {
           </button>
         ))}
       </div>
+      {answer === null && !lifelineUsed && (
+        <button
+          type="button"
+          onClick={() => dispatch({ type: 'lifeline' })}
+          className="mt-4 rounded-lg border-2 border-amber-500 px-4 py-2 font-semibold text-amber-800 hover:bg-amber-50"
+        >
+          Use 50/50
+        </button>
+      )}
       {answer !== null && (
         <button
           ref={nextRef}
