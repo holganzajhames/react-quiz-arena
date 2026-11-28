@@ -15,6 +15,18 @@ function Question({ question, answer, isLast, dispatch }) {
     if (answer !== null) nextRef.current.focus()
   }, [answer])
 
+  useEffect(() => {
+    function handleKeyDown(event) {
+      if (answer !== null || event.repeat || event.ctrlKey || event.altKey || event.metaKey) return
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(event.target?.tagName) || event.target?.isContentEditable) return
+      if (['1', '2', '3', '4'].includes(event.key)) {
+        dispatch({ type: 'answer', option: Number(event.key) - 1 })
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [answer, dispatch])
+
   let nextLabel = 'Next'
   if (isLast) nextLabel = 'Finish'
 
@@ -36,7 +48,7 @@ function Question({ question, answer, isLast, dispatch }) {
               optionClass(i, answer, question.answer)
             }
           >
-            {option}
+            {i + 1}. {option}
           </button>
         ))}
       </div>
