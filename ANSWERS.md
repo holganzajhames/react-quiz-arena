@@ -23,7 +23,8 @@ P6: B, because the timer unmounts when the status becomes finished and the useEf
 Actually: Finishing unmounted Timer; both Timer interval IDs were cleared by cleanup (the unrelated Vite heartbeat was separate).
 P7: B, because StrictMode invokes setup twice in development, so without cleanup both intervals run.
 Actually: After roughly two seconds the timer displayed ⏱ 2:56; it dropped about four seconds, confirming two ticks per real second.
-P8:
+P8: B, because each hook call has independent useState; writing localStorage does not dispatch a state update to the other hook.
+Actually: A temporary two-consumer test showed one: 1 and two: 0 after clicking the first consumer.
 P9:
 P10:
 
