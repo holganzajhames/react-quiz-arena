@@ -9,8 +9,10 @@ GitHub username:
 Write each answer BEFORE you run the code. Do not change an answer after you run it:
 a wrong prediction with a correct explanation of what really happened still earns 1 point.
 
-P1:
-P2:
+P1: B, because the Vite starter mounts inside React StrictMode, which runs an additional setup/cleanup cycle in development.
+Actually: 2 questions.json requests appeared; the page loaded 12 questions.
+P2: B, because the misspelled path either fails HTTP or returns HTML instead of JSON, which the catch handles.
+Actually: The error message appeared. The misspelled request did not provide the questions JSON.
 P3:
 P4:
 P5:
