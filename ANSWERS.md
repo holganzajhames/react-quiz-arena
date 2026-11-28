@@ -2,7 +2,7 @@
 
 > AI-assisted retrospective reference and test observations.
 
-Name: Jhames Emmanuel R. Holganza (please verify)
+Name: Jhames Emmanuel R. Holganza
 GitHub username: holganzajhames
 
 ## Part B · Predict, then run
